@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Shivani General Insurance Agency — Compare & Buy</title>
+  <meta name="description" content="Compare insurance plans for car, bike, health, travel and home. Shivani General Insurance Agency — trusted advisors." />
+  <style>
+    :root{
+      --primary:#005f73;
+      --accent:#0fbfbe;
+      --muted:#6b7280;
+      --bg:#f7fbfb;
+      --card:#fff;
+      --radius:12px;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color-scheme: light;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:#052a2a;font-size:16px;line-height:1.45}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1150px;margin:0 auto;padding:20px}
+
+    /* Header */
+    header{background:linear-gradient(90deg,var(--primary),#0a9396);color:white;padding:16px 0;position:sticky;top:0;z-index:50}
+    .top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:48px;height:48px;border-radius:8px;background:white;color:var(--primary);font-weight:800;display:flex;align-items:center;justify-content:center}
+    .brand h1{margin:0;font-size:20px}
+    nav{display:flex;gap:10px;align-items:center}
+    .nav-link{padding:8px 12px;border-radius:8px;background:rgba(255,255,255,0.06);font-weight:700}
+    .hero{
+      display:grid;grid-template-columns:1fr 380px;gap:20px;align-items:center;padding:28px 0;
+    }
+
+    /* Quote box */
+    .quote-card{background:rgba(255,255,255,0.95);padding:18px;border-radius:12px;box-shadow:0 8px 30px rgba(2,12,12,0.06)}
+    .tabs{display:flex;gap:8px;margin-bottom:12px}
+    .tab{padding:8px 12px;border-radius:8px;background:rgba(0,0,0,0.04);cursor:pointer;font-weight:700}
+    .tab.active{background:var(--primary);color:white}
+    .form-row{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+    .form-row input,.form-row select{flex:1;padding:10px;border-radius:8px;border:1px solid rgba(2,12,12,0.08);outline:none}
+    .btn{background:var(--primary);color:white;padding:10px 14px;border-radius:8px;border:0;cursor:pointer;font-weight:800}
+    .btn.secondary{background:transparent;border:2px solid rgba(255,255,255,0.18);color:white}
+
+    /* Plans */
+    .plans-header{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
+    .filters{display:flex;gap:8px;align-items:center}
+    .chip{padding:8px 12px;border-radius:999px;background:white;cursor:pointer;border:1px solid rgba(2,12,12,0.05)}
+    .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+    .plan{background:var(--card);padding:16px;border-radius:12px;box-shadow:0 8px 24px rgba(2,12,12,0.04);display:flex;flex-direction:column;gap:10px}
+    .plan .top{display:flex;justify-content:space-between;align-items:center}
+    .plan h3{margin:0;font-size:18px;color:var(--primary)}
+    .price{font-weight:900;font-size:20px;color:#0b7767}
+    .features{font-size:14px;color:var(--muted);margin-top:6px}
+    .plan-footer{display:flex;gap:8px;margin-top:auto;align-items:center}
+    .compare{display:flex;gap:6px;align-items:center;font-weight:700}
+    .small{font-size:13px;color:var(--muted)}
+
+    /* Agents & contact */
+    .agents{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+    .agent{background:var(--card);padding:12px;border-radius:10px;display:flex;gap:12px;align-items:center}
+    .avatar{width:64px;height:64px;border-radius:12px;background:linear-gradient(135deg,#e6fbfb,#dff8f7);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--primary)}
+
+    /* Footer */
+    footer{margin-top:28px;padding:24px 0;color:var(--muted)}
+
+    /* Compare modal */
+    .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,12,12,0.5);z-index:200}
+    .modal.open{display:flex}
+    .modal-card{width:95%;max-width:980px;background:white;border-radius:12px;padding:18px;max-height:85vh;overflow:auto}
+    .compare-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .compare-plan{border-radius:10px;padding:12px;border:1px solid rgba(2,12,12,0.06)}
+
+    /* responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr;gap:18px}
+      .plans{grid-template-columns:repeat(2,1fr)}
+      .agents{grid-template-columns:1fr}
+    }
+    @media (max-width:640px){
+      nav{display:none}
+      .plans{grid-template-columns:1fr}
+      .quote-card{padding:12px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container top">
+      <div class="brand">
+        <div class="logo">SG</div>
+        <div>
+          <h1 style="margin:0">Shivani General Insurance</h1>
+          <div style="font-size:13px;color:rgba(255,255,255,0.9)">Compare. Save. Insure with confidence — Lucknow</div>
+        </div>
+      </div>
+      <nav aria-label="Main navigation">
+        <a class="nav-link" href="#compare">Compare</a>
+        <a class="nav-link" href="#agents">Agents</a>
+        <a class="nav-link" href="#faq">FAQ</a>
+        <a class="nav-link" href="#contact">Contact</a>
+      </nav>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button class="btn" onclick="openLead()">Get Quote</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" id="compare">
+      <div>
+        <h2 style="margin:0;color:var(--primary)">Compare Insurance Plans & Save</h2>
+        <p class="small" style="margin-top:8px">Choose product type, fill basic details and compare curated plans from multiple insurers. Fast quotes, personal assistance from Shivani agency.</p>
+
+        <div class="plans-header">
+          <div class="filters" role="tablist" aria-label="Filter product">
+            <div class="chip" onclick="selectProduct('car')">Car</div>
+            <div class="chip" onclick="selectProduct('bike')">Bike</div>
+            <div class="chip" onclick="selectProduct('health')">Health</div>
+            <div class="chip" onclick="selectProduct('travel')">Travel</div>
+            <div class="chip" onclick="selectProduct('home')">Home</div>
+          </div>
+          <div>
+            <span class="small">Showing <strong id="count">9</strong> plans</span>
+          </div>
+        </div>
+
+        <!-- Plans grid -->
+        <div id="plans" class="plans" aria-live="polite"></div>
+
+        <div style="margin-top:12px;display:flex;gap:8px;align-items:center">
+          <button class="btn" id="compareBtn" onclick="openCompare()" disabled>Compare Selected (<span id="selCount">0</span>)</button>
+          <button class="btn secondary" onclick="resetSelection()">Reset</button>
+          <div style="margin-left:auto" class="small">Tip: select up to 3 plans to compare</div>
+        </div>
+      </div>
+
+      <!-- Quote box -->
+      <aside class="quote-card" aria-labelledby="quick-quote">
+        <div id="quick-quote" style="font-weight:900;margin-bottom:8px;color:var(--primary)">Quick Quote</div>
+        <div class="tabs" role="tablist">
+          <div class="tab active" data-type="car">Car</div>
+          <div class="tab" data-type="health">Health</div>
+          <div class="tab" data-type="bike">Bike</div>
+        </div>
+
+        <div id="quoteForm">
+          <div class="form-row">
+            <select id="quoteProduct">
+              <option value="car">Car Insurance</option>
+              <option value="health">Health Insurance</option>
+              <option value="bike">Bike Insurance</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <input id="inpName" placeholder="Full name" />
+          </div>
+          <div class="form-row">
+            <input id="inpMobile" placeholder="Mobile (eg. +91xxxxxxxxxx)" />
+          </div>
+          <div class="form-row">
+            <select id="city">
+              <option>Lucknow</option>
+              <option>Kanpur</option>
+              <option>Gorakhpur</option>
+            </select>
+          </div>
+          <div style="display:flex;gap:8px">
+            <button class="btn" onclick="submitQuickQuote()">Get Quotes</button>
+            <button class="btn secondary" onclick="openLead()">Talk to Agent</button>
+          </div>
+          <div id="quoteResult" style="margin-top:10px;display:none"></div>
+        </div>
+
+        <hr style="margin:14px 0;border:none;border-top:1px solid rgba(2,12,12,0.06)" />
+        <div class="small">Shivani General Insurance — Licensed broker. We compare multiple insurers to find the best cover and price.</div>
+      </aside>
+    </section>
+
+    <!-- Agents -->
+    <section id="agents">
+      <h2 style="color:var(--primary)">Our Agents</h2>
+      <div class="agents">
+        <div class="agent">
+          <div class="avatar">S</div>
+          <div>
+            <div style="font-weight:800">Shivani Verma</div>
+            <div class="small">Senior Insurance Advisor — Car & Health</div>
+            <div style="margin-top:6px"><button class="btn" onclick="contactAgent('Shivani Verma')">Contact</button></div>
+          </div>
+        </div>
+        <div class="agent">
+          <div class="avatar">R</div>
+          <div>
+            <div style="font-weight:800">Ravi Kumar</div>
+            <div class="small">Travel & Home Insurance</div>
+            <div style="margin-top:6px"><button class="btn" onclick="contactAgent('Ravi Kumar')">Contact</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" style="margin-top:22px">
+      <h2 style="color:var(--primary)">FAQ</h2>
+      <div style="display:grid;gap:12px;margin-top:8px">
+        <details>
+          <summary style="font-weight:800">How do I compare plans?</summary>
+          <p class="small">Select up to 3 plans from the results and click "Compare Selected". The comparison modal shows cover, premium and benefits side-by-side.</p>
+        </details>
+        <details>
+          <summary style="font-weight:800">Will my details be shared?</summary>
+          <p class="small">We only use your details to provide quotes and contact you. Shivani General Insurance acts as your broker; your data is not sold.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" style="margin-top:18px">
+      <h2 style="color:var(--primary)">Contact & Lead Form</h2>
+      <div style="display:grid;grid-template-columns:1fr 360px;gap:16px;margin-top:12px">
+        <form id="leadForm" class="quote-card" onsubmit="handleLead(event)">
+          <div style="font-weight:900;margin-bottom:8px">Get a Callback</div>
+          <input id="leadName" placeholder="Full name" required style="margin-bottom:8px;padding:10px;border-radius:8px;border:1px solid rgba(2,12,12,0.06)" />
+          <input id="leadMobile" placeholder="Mobile (eg. +91xxxxxxxxxx)" required style="margin-bottom:8px;padding:10px;border-radius:8px;border:1px solid rgba(2,12,12,0.06)" />
+          <select id="leadProduct" style="margin-bottom:8px;padding:10px;border-radius:8px;border:1px solid rgba(2,12,12,0.06)">
+            <option value="car">Car Insurance</option>
+            <option value="health">Health Insurance</option>
+            <option value="bike">Bike Insurance</option>
+            <option value="home">Home Insurance</option>
+            <option value="travel">Travel Insurance</option>
+          </select>
+          <textarea id="leadMsg" placeholder="Your message (optional)" rows="4" style="padding:10px;border-radius:8px;border:1px solid rgba(2,12,12,0.06)"></textarea>
+          <div style="margin-top:8px;display:flex;gap:8px">
+            <button class="btn" type="submit">Submit</button>
+            <button class="btn secondary" type="button" onclick="resetLead()">Reset</button>
+          </div>
+          <div id="leadResult" style="margin-top:10px;display:none"></div>
+        </form>
+
+        <div class="quote-card">
+          <div style="font-weight:900;margin-bottom:8px">Shivani General Insurance Agency</div>
+          <div class="small">Office: Gomti Nagar, Lucknow</div>
+          <div class="small">Phone: +91-98765-43210</div>
+          <div class="small">Email: contact@shivani-insure.com</div>
+          <div style="margin-top:12px">
+            <iframe title="map" src="https://www.google.com/maps?q=Gomti%20Nagar%20Lucknow&output=embed" style="width:100%;height:220px;border:0;border-radius:8px"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div>&copy; <strong>Shivani General Insurance Agency</strong> — Licensed Broker. 2025</div>
+        <div class="small">Designed for Lucknow customers • Privacy & Terms</div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Compare Modal -->
+  <div id="compareModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="compareTitle">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h3 id="compareTitle" style="margin:0">Compare Plans</h3>
+        <div><button class="btn" onclick="closeCompare()">Close</button></div>
+      </div>
+      <div id="compareGrid" class="compare-grid" style="margin-top:12px"></div>
+    </div>
+  </div>
+
+  <script>
+    // Sample data
+    const ALL_PLANS = [
+      { id: 'c1', product:'car', name: 'SafeDrive Comprehensive', insurer:'Alpha Insure', premium: '₹12,450/yr', cover: '₹5,00,000', features:['Zero Depreciation','Roadside Assistance','Cashless Repair'] },
+      { id: 'c2', product:'car', name: 'DriveCare Third-Party', insurer:'Beta Protect', premium: '₹6,250/yr', cover: '₹2,00,000', features:['Third-Party Cover','Quick Claim'] },
+      { id: 'c3', product:'car', name: 'Premium Auto Shield', insurer:'Gamma Health', premium: '₹15,800/yr', cover: '₹7,00,000', features:['Collision Cover','Engine Protect','Accessory Cover'] },
+
+      { id: 'b1', product:'bike', name: 'BikeSecure Plus', insurer:'Alpha Insure', premium: '₹1,850/yr', cover: '₹50,000', features:['Theft Protection','Roadside Assist'] },
+      { id: 'b2', product:'bike', name: 'TwoWheeler Basic', insurer:'Delta Cover', premium: '₹950/yr', cover: '₹25,000', features:['Third-Party Cover'] },
+
+      { id: 'h1', product:'health', name: 'Family Care Gold', insurer:'Beta Protect', premium: '₹18,500/yr', cover: '₹5,00,000', features:['Family Floater','Cashless Network','Maternity Cover'] },
+      { id: 'h2', product:'health', name: 'Individual Health Plus', insurer:'Gamma Health', premium: '₹9,900/yr', cover: '₹2,50,000', features:['Pre-existing waiting 2 yrs','No Claim Bonus'] },
+
+      { id: 't1', product:'travel', name: 'Travel Secure International', insurer:'Alpha Insure', premium: '₹2,200/trip', cover: '₹10,00,000', features:['Medical Emergencies','Trip Cancellation'] },
+
+      { id: 'home1', product:'home', name: 'Home Protect Classic', insurer:'Delta Cover', premium: '₹3,400/yr', cover: '₹10,00,000', features:['Fire & Burglary','Natural Calamity Cover'] }
+    ];
+
+    // State
+    let currentProduct = 'car';
+    let selectedIds = new Set();
+
+    // Elements
+    const plansDiv = document.getElementById('plans');
+    const countEl = document.getElementById('count');
+    const selCount = document.getElementById('selCount');
+    const compareBtn = document.getElementById('compareBtn');
+    const compareModal = document.getElementById('compareModal');
+    const compareGrid = document.getElementById('compareGrid');
+
+    function renderPlans() {
+      const filtered = ALL_PLANS.filter(p => p.product === currentProduct);
+      plansDiv.innerHTML = '';
+      countEl.textContent = filtered.length;
+      filtered.forEach(plan => {
+        const div = document.createElement('div');
+        div.className = 'plan';
+        div.innerHTML = `
+          <div class="top">
+            <div>
+              <h3>${plan.name}</h3>
+              <div class="small">${plan.insurer}</div>
+            </div>
+            <div class="price">${plan.premium}</div>
+          </div>
+          <div class="features">
+            <div><strong>Cover:</strong> ${plan.cover}</div>
+            <div style="margin-top:8px">${plan.features.slice(0,3).map(f=>'<div>• '+f+'</div>').join('')}</div>
+          </div>
+          <div class="plan-footer">
+            <div class="compare"><input type="checkbox" aria-label="Compare ${plan.name}" data-id="${plan.id}" ${selectedIds.has(plan.id)?'checked':''}/> Compare</div>
+            <div style="margin-left:auto">
+              <button class="btn" onclick="buyPlan('${plan.id}')">Buy</button>
+            </div>
+          </div>
+        `;
+        plansDiv.appendChild(div);
+      });
+
+      // attach checkbox handlers
+      plansDiv.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+        cb.addEventListener('change', (e) => {
+          const id = e.target.dataset.id;
+          if (e.target.checked) {
+            if (selectedIds.size >= 3) { // limit 3
+              e.target.checked = false;
+              alert('You can compare up to 3 plans only.');
+              return;
+            }
+            selectedIds.add(id);
+          } else {
+            selectedIds.delete(id);
+          }
+          updateSelectionUI();
+        });
+      });
+
+      updateSelectionUI();
+    }
+
+    function selectProduct(p){
+      currentProduct = p;
+      // update UI chips (simple)
+      document.querySelectorAll('.chip').forEach(el => el.style.boxShadow='none');
+      document.querySelectorAll('.chip').forEach(el => {
+        if (el.textContent.toLowerCase() === p) el.style.boxShadow = 'inset 0 0 0 2px rgba(0,0,0,0.06)';
+      });
+      renderPlans();
+    }
+
+    function updateSelectionUI(){
+      selCount.textContent = selectedIds.size;
+      compareBtn.disabled = selectedIds.size < 2;
+    }
+
+    function resetSelection(){
+      selectedIds.clear();
+      renderPlans();
+    }
+
+    function openCompare(){
+      // show modal
+      compareGrid.innerHTML = '';
+      const selected = ALL_PLANS.filter(p => selectedIds.has(p.id));
+      if (selected.length < 2){ alert('Select at least 2 plans to compare.'); return; }
+      // adjust columns to selected length
+      compareGrid.style.gridTemplateColumns = `repeat(${selected.length},1fr)`;
+      selected.forEach(p => {
+        const el = document.createElement('div');
+        el.className = 'compare-plan';
+        el.innerHTML = `
+          <h4 style="margin:0;color:var(--primary)">${p.name}</h4>
+          <div class="small" style="margin-bottom:8px">${p.insurer}</div>
+          <div style="font-weight:900;font-size:18px;color:#0b7767">${p.premium}</div>
+          <div style="margin-top:8px"><strong>Cover:</strong> ${p.cover}</div>
+          <div style="margin-top:8px"><strong>Features:</strong><ul style="margin:6px 0 0;padding-left:18px">${p.features.map(f=>`<li class="small">${f}</li>`).join('')}</ul></div>
+          <div style="margin-top:10px"><button class="btn" onclick="buyPlan('${p.id}')">Buy This</button></div>
+        `;
+        compareGrid.appendChild(el);
+      });
+      compareModal.classList.add('open');
+    }
+
+    function closeCompare(){
+      compareModal.classList.remove('open');
+    }
+
+    function buyPlan(id){
+      const plan = ALL_PLANS.find(p => p.id === id);
+      if (!plan) return;
+      const ok = confirm(`Proceed to buy "${plan.name}" from ${plan.insurer} at ${plan.premium}? (This demo doesn't process payments.)`);
+      if (ok) {
+        alert('Thanks! Our agent will contact you to complete the purchase.');
+      }
+    }
+
+    // Quick quote logic (mocked)
+    function submitQuickQuote(){
+      const name = document.getElementById('inpName').value.trim();
+      const mobile = document.getElementById('inpMobile').value.trim();
+      const product = document.getElementById('quoteProduct').value;
+      if (!name || !mobile) {
+        alert('Please enter name and mobile.');
+        return;
+      }
+      const results = ALL_PLANS.filter(p => p.product === product).slice(0,3);
+      const resDiv = document.getElementById('quoteResult');
+      resDiv.style.display='block';
+      resDiv.innerHTML = `<div style="font-weight:800;margin-bottom:6px">Top quotes for ${product}</div>` + results.map(r=>`<div style="padding:8px;border-radius:8px;background:#f2f9f9;margin-bottom:6px"><strong>${r.name}</strong> — ${r.premium} <div class="small">${r.insurer} • Cover ${r.cover}</div></div>`).join('');
+    }
+
+    // Lead form
+    function handleLead(e){
+      e.preventDefault();
+      const name = document.getElementById('leadName').value.trim();
+      const mobile = document.getElementById('leadMobile').value.trim();
+      const product = document.getElementById('leadProduct').value;
+      const msg = document.getElementById('leadMsg').value.trim();
+      if (!name || !mobile) { alert('Please fill required fields'); return; }
+      // Mock submission
+      document.getElementById('leadResult').style.display='block';
+      document.getElementById('leadResult').innerHTML = `<div style="padding:10px;border-radius:8px;background:#e9f7f7">Thanks ${name}, we received your request for ${product}. Our agent will contact you at ${mobile}.</div>`;
+      // Clear
+      document.getElementById('leadForm').reset();
+    }
+    function resetLead(){ document.getElementById('leadForm').reset(); document.getElementById('leadResult').style.display='none'; }
+
+    // Agent contact quick action
+    function contactAgent(name){
+      alert('Contact request sent to ' + name + '. They will call you shortly.');
+    }
+
+    // initial render
+    selectProduct('car');
+
+    // small helpers for opening lead form from header
+    function openLead(){
+      document.getElementById('leadName').focus();
+      window.location.hash = '#contact';
+    }
+
+    // close modal on outside click
+    compareModal.addEventListener('click', (e) => {
+      if (e.target === compareModal) closeCompare();
+    });
+
+    // keyboard support to close modal
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeCompare();
+    });
+  </script>
+</body>
+</html>
